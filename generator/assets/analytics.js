@@ -14,7 +14,7 @@
   var LEAD_MAX_AGE = 15 * 60 * 1000;
   // WS-SITE26: the contact form's option select. Only one of these fixed values
   // is ever sent; anything else is reported as "not-sure". Never user-typed text.
-  var LEAD_OPTIONS = ["plan-only", "coached-by-tom", "not-sure", "plan-store"];
+  var LEAD_OPTIONS = ["bespoke-plan", "coached-by-tom", "not-sure", "plan-store"];
   function leadOption(v) { return LEAD_OPTIONS.indexOf(v) >= 0 ? v : "not-sure"; }
   var queue = [];
 

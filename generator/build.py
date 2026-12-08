@@ -16,9 +16,9 @@ House rules enforced as build gates (build fails if any gate fails):
     banner; the preview build carries no Google code; tracking attributes,
     privacy page and the contact thanks page are all checked
   - Gate 18 (WS-SITE26): the contact form option field, ?option= links, the
-    analytics whitelist, the Plan Only first CTA and nav order, the monthly
-    review copy on /coached/ and the privacy lines, the minimum-term FAQ and
-    the blog Plan Only links
+    analytics whitelist, the Bespoke Training Plan first CTA and nav order, the
+    one-off, no after service copy on /bespoke-training-plan/, the privacy lines
+    and the blog Bespoke Training Plan links
 """
 from __future__ import annotations
 
@@ -154,10 +154,10 @@ HERO_BODY = ("Whether it's your first Ironman, a Haute Route podium or the perfe
 CTA_FIND = "Find your plan"
 # WS-SITE19: every CTA names the tier it leads to. This one points at /coaching/
 # (the Coached by Tom page), so it reads "Coach with Tom", not the old generic
-# "Get coached" (which no longer says which tier). WS-SITE26: the home hero
-# primary is now Plan Only (CTA_START_PLAN); this is the second, ghost button.
+# "Get coached" (which no longer says which tier). Tom 2026-12-08: the home hero
+# primary is the Bespoke Training Plan (CTA_START_PLAN); this is the ghost button.
 CTA_GET = "Coach with Tom"
-CTA_START_PLAN = "Start with Block Coaching"
+CTA_START_PLAN = "Start with a Bespoke Training Plan"
 CTA_FEMALE_FEATURE = "See how I train female athletes"
 
 # (Removed 2026-08-13: the "written by a professional coach / not a machine" home band was
@@ -172,16 +172,21 @@ FEMALE_FIRST_BODY = ("Most plans are built around male physiology and handed to 
                      "I coach you it bends around your cycle and your life, not some "
                      "average that was never you in the first place.")
 
-# ── Tier 2 name (the £120/month self-coached tier) ───────────────────────────
-# Tom is choosing a new name (candidates: The Programme / Race Ready / Horsepower
-# Method / Built for You). Until he picks, this stays "Coached". Changing this one
-# line renames the tier everywhere it is referenced by name: nav, footer, tier
-# cards, the "which one am I" strip, page titles and the tier page's own headings.
+# ── Tier 2 (the one-off Bespoke Training Plan, Tom 2026-12-08) ───────────────
+# Tom 2026-12-08: the monthly Block Coaching tier is replaced by the Bespoke
+# Training Plan: one-off, paid by bank transfer on Tom's invoice, the whole plan
+# loaded onto the athlete's TrainingPeaks calendar at once, fit and forget (no
+# feedback, no adjustments, no check-ins). It is the offer the site leads with.
+# Its page is /bespoke-training-plan/ (/coached/ 301s there). Changing TIER2_NAME
+# renames the tier everywhere it is referenced by name: nav, footer, tier cards,
+# the "which one am I" strip, page titles and the tier page's own headings.
 # NOTE: "Coached by Tom" is a separate, higher tier and is never driven by this
 # variable. A handful of Tom's byte-exact approved body-copy strings (the WHICH_*
 # lines and the TIER_* bodies, which are locked by the verbatim gate) still spell
 # the word literally; on rename those need Tom's re-approval, by design.
-TIER2_NAME = "Block Coaching"   # WS-SITE28: renamed from Plan Only (Tom 2026-10-20); internal ids stay plan-only
+TIER2_NAME = "Bespoke Training Plan"   # Tom 2026-12-08, replaces Block Coaching
+TIER2_PATH = "/bespoke-training-plan/"
+TIER2_PRICE = "£250"        # one-off; the site carries no bank details, Tom invoices
 
 # Plans tier (copy B). One block, reused on the home tier card and the /plans/ intro.
 TIER_PLANS_BODY = ("A proper plan for your race, ready to start today. Take your pick from "
@@ -190,18 +195,23 @@ TIER_PLANS_BODY = ("A proper plan for your race, ready to start today. Take your
                    "design my coached athletes follow, built for the rider who knows how to "
                    "train and just wants a proven plan to get on with.")
 
-# Coached tier (copy C), two paragraphs. Home tier card + the /coached/ page body.
-TIER_COACHED_BODY = ("A plan built for you, not pulled off a shelf. I write your "
-                     "programme myself, block by block, exactly the way I do for my "
-                     "fully coached athletes. At the end of each block I go through "
-                     "everything you've done, tell you straight what I see, and build the "
-                     "next block around where you actually are, not where some plan "
-                     "guessed you'd be.")
-TIER_COACHED_BODY_2 = ("The only thing you don't get compared to full coaching is the "
-                       "contact. No catch-up calls, and I'm not on hand day to day. The "
-                       "coaching that goes into the plan itself is exactly the same: a "
-                       "real coach shaping your training around your life and your numbers, "
-                       "just without the premium of unlimited access.")
+# Bespoke Training Plan tier (Tom 2026-12-08), two paragraphs on its own page.
+# Only the facts Tom set: built by him around the intake topics, the whole plan
+# on TrainingPeaks at once, testing block first, the athlete sets their own zones,
+# and no after service of any kind.
+TIER_BESPOKE_BODY = ("A plan built for you, not pulled off a shelf. Before I write a "
+                     "session I ask about your event, the days and hours you actually "
+                     "have, your fixed commitments and any trips, your kit and whether you "
+                     "train with power indoors or outdoors, any injuries, your training "
+                     "history and, if you swim, your pool and open water access. Then I "
+                     "build the whole plan around your answers.")
+TIER_BESPOKE_BODY_2 = ("It is fit and forget. The plan opens with a testing block, and the "
+                       "week notes show you how to set your own training zones from those "
+                       "tests, so every session is pitched at your numbers. Once it is on "
+                       "your calendar it is yours to train: there is no ongoing feedback, "
+                       "no check-ins, no reviews and no adjustments. If you want a coach "
+                       "reading your sessions and moving the plan with you, that is "
+                       "Coached by Tom.")
 
 # Coached by Tom tier (copy D), two paragraphs. Home tier card + the /coaching/ hero.
 TIER_TOM_BODY = ("The full thing. One to one, completely bespoke, and a professional coach "
@@ -221,18 +231,17 @@ RESULTS_LINE = ("Ironman wins, 70.3 and XTRI podiums, Haute Route podiums and ul
                 "of.")
 
 WHICH_PLANS = "Know what you're doing and want a proven route? Plan Store."
-WHICH_COACHED = "Want the plan built around your life, and someone reading your sessions? Block Coaching."
+WHICH_COACHED = "Want a whole plan built around your life and your race, then to get on with it yourself? Bespoke Training Plan."
 WHICH_TOM = "Chasing something big and want a coach in your corner for all of it? Coached by Tom."
 
 # The /plans/ intro is copy B, reused verbatim from the home tier card.
 PLANS_INTRO = TIER_PLANS_BODY
 
-COACHED_INTRO = ("The same coaching my fully coached athletes get, written for you, block by "
-                 "block, for £120 a month. Each month runs the same way: three weeks of "
-                 "training, then a rest week in which I review the block you have just done, "
-                 "give you honest feedback and build the next one around it. The only "
-                 "difference is the contact: no calls, and I am not on call day to day. The "
-                 "coaching in the plan is exactly the same.")
+BESPOKE_INTRO = ("A training plan I build for you, for your event and around your week. You "
+                 "pay £250 once, by bank transfer, and the whole plan goes onto your "
+                 "TrainingPeaks calendar in one go, from an opening testing block all the "
+                 "way to race week. Then it is yours to train, with no subscription and "
+                 "nothing to cancel.")
 
 # ── Tier 1 display name (the £39.99 off-the-shelf plan library) ───────────────
 # Renamed "Plans" -> "Plan Store" (WS-SITE13, Tom's ask). The route stays /plans/;
@@ -248,10 +257,10 @@ SUPPORT_LEVELS = [
     ("Plan Store", "No support",
      "Buy a proven plan off the shelf and follow it yourself. No feedback and no "
      "check-ins, just a well-built plan ready to start today."),
-    (TIER2_NAME, "Feedback each block",
-     "Self-directed, but not on your own. I write your bespoke plan and give you a "
-     "full round of feedback each block. You drive the day to day, there are no calls "
-     "and I am not on call."),
+    (TIER2_NAME, "Built for you, no follow-up",
+     "A whole plan I build around your event and your week, loaded onto your "
+     "TrainingPeaks calendar in one go. You train it yourself: no feedback, no "
+     "check-ins and no adjustments."),
     ("Coached by Tom", "Fully supported",
      "The complete relationship. One to one, weekly feedback, unlimited contact and a "
      "coach in your corner the whole way."),
@@ -265,7 +274,7 @@ SUPPORT_LEVELS = [
 # whitelist; gate 18c asserts the two never drift. Display order is the ladder
 # minus the store, then the default, then the store question (spec 1.1).
 LEAD_OPTIONS = [
-    ("plan-only", f"{TIER2_NAME}, £120 a month"),
+    ("bespoke-plan", f"{TIER2_NAME}, {TIER2_PRICE} one-off"),
     ("coached-by-tom", "Coached by Tom, £185 a month"),
     ("not-sure", "Not sure yet"),
     ("plan-store", f"A question about a {TIER1_NAME} plan"),
@@ -288,7 +297,7 @@ def contact_url(option=None) -> str:
 # read at a glance and align to equal height. Every line here compresses copy that
 # is already approved (the TIER_*_BODY paragraphs and the SUPPORT_LEVELS
 # descriptors); no new claim is introduced. The FULL descriptions still live on
-# each tier's own page (/plans/, /coached/, /coaching/), so this is the home cards
+# each tier's own page (/plans/, /bespoke-training-plan/, /coaching/), so this is the home cards
 # only. Tom's voice: warm, direct, British, no em-dashes.
 HOME_TIER_CARDS = [
     {"name": TIER1_NAME, "cls": "tier-card--store", "tag_cls": "support-tag--none",
@@ -304,15 +313,15 @@ HOME_TIER_CARDS = [
      ]},
     {"name": TIER2_NAME, "cls": "feature tier-card--plan", "tag_cls": "support-tag--mid",
      "support": SUPPORT_LEVELS[1][1], "btn_cls": "btn--plan",
-     "href": "/coached/", "cta": "How Block Coaching works",
-     "price_main": "&pound;120 a month", "price_qual": "",
-     "verdict": "A plan I build for you, block by block, not pulled off a shelf.",
+     "href": TIER2_PATH, "cta": "See the Bespoke Training Plan",
+     "price_main": "&pound;250,", "price_qual": " one-off",
+     "verdict": "Your whole plan, built by me around your event and your week.",
      "flag": "If in doubt, start here",
      "bullets": [
-         "Written by me, the same way I work with my coached athletes",
-         "One written review a month, at the end of every block",
-         "The next block built around where you actually are",
-         "Everything but the day to day contact and calls",
+         "Built around your days, commitments, trips, kit and history",
+         "The whole plan on your TrainingPeaks calendar at once",
+         "Opens with tests, so you set your own training zones",
+         "Fit and forget: one payment, no subscription",
      ]},
     {"name": "Coached by Tom", "cls": "tier-card--tom", "tag_cls": "support-tag--full",
      "support": SUPPORT_LEVELS[2][1], "btn_cls": "btn--tom",
@@ -334,7 +343,7 @@ HOME_TIER_CARDS = [
 # limited" band) and in the distilled card bullet, so no claim is lost.
 VERBATIM_REQUIRED = [
     HERO_HEADLINE, HERO_BODY, FEMALE_FIRST_BODY,
-    TIER_PLANS_BODY, TIER_COACHED_BODY, TIER_COACHED_BODY_2,
+    TIER_PLANS_BODY, TIER_BESPOKE_BODY, TIER_BESPOKE_BODY_2, BESPOKE_INTRO,
     TIER_TOM_BODY, RESULTS_LINE,
     WHICH_PLANS, WHICH_COACHED, WHICH_TOM, PLANS_INTRO,
 ]
@@ -469,8 +478,8 @@ def head(title, description, canonical, og_image_name=None, og_type="website", e
 
 NAV = [
     ("Home", BASE_PATH + "/", "home"),
-    # WS-SITE26: Plan Only first, Coached by Tom second (the premium step up), then the rest.
-    (TIER2_NAME, BASE_PATH + "/coached/", "coached"),
+    # Tom 2026-12-08: the Bespoke Training Plan first, Coached by Tom second, then the rest.
+    (TIER2_NAME, BASE_PATH + TIER2_PATH, "bespoke"),
     ("Coached by Tom", BASE_PATH + "/coaching/", "coaching"),
     ("Female Performance", BASE_PATH + "/female-performance/", "female"),
     (TIER1_NAME, BASE_PATH + "/plans/", "plans"),
@@ -537,7 +546,7 @@ def footer() -> str:
       <div>
         <h4>Train with us</h4>
         <ul>
-          <li><a href="{BASE_PATH}/coached/">{esc(TIER2_NAME)}</a></li>
+          <li><a href="{BASE_PATH}{TIER2_PATH}">{esc(TIER2_NAME)}</a></li>
           <li><a href="{BASE_PATH}/coaching/">Coached by Tom</a></li>
           <li><a href="{BASE_PATH}/female-performance/">Female Performance</a></li>
           <li><a href="{BASE_PATH}/plans/">{esc(TIER1_NAME)}</a></li>
@@ -699,9 +708,10 @@ def person_node():
 
 
 def service_node(name, description, path, monthly_price=None, low_price=None,
-                 high_price=None, offer_count=None):
+                 high_price=None, offer_count=None, one_off_price=None):
     """A coaching Service node. Prices are only ever stated where they are public
-    on the site (£39.99+ Plans, £120/mo Coached, £185/mo Coached by Tom)."""
+    on the site (£39.99+ Plans, £250 one-off Bespoke Training Plan, £185/mo
+    Coached by Tom). one_off_price is a single, non-recurring Offer price."""
     node = {
         "@context": "https://schema.org", "@type": "Service",
         "serviceType": "Endurance coaching",
@@ -717,6 +727,12 @@ def service_node(name, description, path, monthly_price=None, low_price=None,
             "priceSpecification": {
                 "@type": "UnitPriceSpecification", "price": monthly_price,
                 "priceCurrency": "GBP", "unitText": "MONTH"}}
+    elif one_off_price is not None:
+        # A single payment: a plain Offer price, no UnitPriceSpecification, so
+        # nothing reads it as a recurring (monthly) charge.
+        node["offers"] = {
+            "@type": "Offer", "price": one_off_price, "priceCurrency": "GBP",
+            "availability": "https://schema.org/InStock", "url": prod_url(path)}
     elif low_price is not None:
         node["offers"] = {
             "@type": "AggregateOffer", "priceCurrency": "GBP",
@@ -931,8 +947,11 @@ def img(name, cls="", lazy=True, extra=""):
 #     (they drive schema.org AggregateRating; never fabricate them). Extraction
 #     was blocked by Google's JS surfaces at build time -> Tom to confirm.
 #   - CLIENT_QUOTES: verbatim Google review quotes + first-name attribution.
-#     `tier` routes a quote to a page: "plans" | "coached" | "coaching" |
-#     "about" | "female" ("" = home only). Empty entries render nothing.
+#     `tier` routes a quote to a page: "plans" | "coaching" | "about" |
+#     "female" ("" = home only). Empty entries render nothing. The old "coached"
+#     tag routed quotes to the retired Block Coaching page; the Bespoke Training
+#     Plan page (Tom 2026-12-08) shows no carousel, because those reviews praise
+#     ongoing coaching contact the one-off plan does not include.
 GOOGLE_REVIEW_URL = "https://share.google/50jgAKYAnnnbGCbT3"
 REVIEW_RATING = 5.0                         # verified Google Business profile
 REVIEW_COUNT = 15                           # verified Google Business profile
@@ -1022,7 +1041,7 @@ def _review_cta(cls="btn on-dark ghost"):
 
 def _rating_html(link=False):
     """The Google rating line. link=True (WS-SITE29) wraps the same line in the
-    Google reviews link, for the rating shown beside a Block Coaching CTA."""
+    Google reviews link, for the rating shown beside a Bespoke Training Plan CTA."""
     if REVIEW_RATING and REVIEW_COUNT:
         stars = "★" * int(round(REVIEW_RATING))
         inner = (f'<span class="stars" aria-hidden="true">{stars}</span> '
@@ -1107,7 +1126,7 @@ def quote_block(page):
     ruling for the Coached page, WS-SITE9) so this carousel reads as reviews."""
     if not quotes_for(page):
         # still show the carousel on female / coaching even without a page quote
-        if page not in ("female", "coaching", "coached"):
+        if page not in ("female", "coaching"):
             return ""
     return carousel(page, heading="In their words",
                     subhead="What athletes say about Horsepower", on_dark=False,
@@ -1179,7 +1198,7 @@ def render_home(cat) -> str:
     <h1>{esc(HERO_HEADLINE)}</h1>
     <p class="lede">{esc(HERO_BODY)}</p>
     <div class="cta-row">
-      <a class="btn" href="{BASE_PATH}/coached/"{ga("cta", label=CTA_START_PLAN, location="hero")}>{esc(CTA_START_PLAN)}</a>
+      <a class="btn" href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=CTA_START_PLAN, location="hero")}>{esc(CTA_START_PLAN)}</a>
       <a class="btn on-dark ghost" href="{BASE_PATH}/coaching/"{ga("cta", label=CTA_GET, location="hero")}>{esc(CTA_GET)}</a>
     </div>
   </div>
@@ -1190,9 +1209,9 @@ def render_home(cat) -> str:
     <p class="eyebrow">Three ways to train with Horsepower</p>
     <h2>Pick the level of support that fits</h2>
     <p class="section-intro">The plan is only half of it. What really changes across the three tiers is
-    how much of me you get, from a proven plan you run yourself, to feedback on every block, to the full
+    how much of me you get, from a proven plan off the shelf, to a whole plan I build around you, to the full
     coaching relationship. No nonsense, no upselling, just the right level of support for where you are.
-    If in doubt, start with Block Coaching, and step up to Coached by Tom later if you want me in your corner day to day.</p>
+    If in doubt, start with a Bespoke Training Plan, and step up to Coached by Tom later if you want me in your corner day to day.</p>
     <div class="support-ladder" role="list" aria-label="Support increases across the three tiers">{ladder}</div>
     <div class="tier-grid tier-grid--distilled">{home_tier_cards()}</div>
   </div>
@@ -1245,7 +1264,7 @@ def render_home(cat) -> str:
 </section>
 </main>"""
     desc = ("Training plans and coaching built for your race, written by Tom Cooling. "
-            "Over 150 plans, plus coaching from £120 a month.")
+            "Over 150 plans, plus bespoke plans and 1:1 coaching.")
     extra = ld_script([org_node(with_rating=True), website_node()])
     return page("home", "Horsepower Coaching | Training Plans for Your Race",
                 desc, prod_url("/"), body, og_image_name="hero-alpine-mist", extra=extra,
@@ -1601,7 +1620,7 @@ def render_plan_detail(cat, p) -> str:
     <h2>Common questions</h2>
     {faq_html}
     <p style="margin-top:26px;color:var(--grey-mid)">Want it built around your life instead of off the shelf?
-    <a href="{BASE_PATH}/coached/"{ga("cta", label=f"See {TIER2_NAME}", location="plan_body")}>See {esc(TIER2_NAME)}</a>.</p>
+    <a href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=f"See the {TIER2_NAME}", location="plan_body")}>See the {esc(TIER2_NAME)}</a>.</p>
     {female_note}
   </div>
 </section>
@@ -1612,59 +1631,99 @@ def render_plan_detail(cat, p) -> str:
                 page_type="plan_detail", sport=p["sport"], tier="plan_store")
 
 
-CTA_APPLY_PLAN = "Apply for Block Coaching"
+CTA_APPLY_PLAN = "Get a Bespoke Training Plan"
 
-# WS-SITE27: the minimum term. The agreement is the source: an initial commitment
-# of three months, then at least one month's notice in writing, email included.
-# Coached by Tom carries the same term on its pricing card (/coaching/); gate 18h
-# asserts both pages say it.
-MIN_TERM_Q = "Is there a minimum term?"
+# Tom 2026-12-08: the Bespoke Training Plan page. Every line states only the facts
+# Tom set for the offer: £250 one-off, paid by bank transfer on his invoice (the
+# site carries no bank details), built around the intake topics, the whole plan
+# loaded onto TrainingPeaks at once (a free Basic account is fine), an opening
+# testing block, zones set by the athlete from the week notes, and no after
+# service of any kind. Gate 18d forbids after-service wording on the page.
+BESPOKE_STEPS = [
+    ("Enquire",
+     "Tell me your event through the contact form. I reply with an invoice for £250, paid "
+     "by bank transfer directly to Horsepower Coaching. That is the only payment."),
+    ("Tell me about your life",
+     "I ask about your availability by day, your fixed commitments and any trips, your kit "
+     "and whether you train with power indoors or outdoors, any injuries, your training "
+     "history, and your pool and open water access."),
+    ("Connect TrainingPeaks",
+     "Connect your TrainingPeaks account to Horsepower Coaching. The free Basic account "
+     "is fine."),
+    ("The whole plan lands at once",
+     "Every week of it goes onto your TrainingPeaks calendar in one go, from an opening "
+     "testing block to race week."),
+    ("Set your zones and train",
+     "Do the tests in the opening block and set your own training zones from them. The "
+     "week notes explain how. From there the plan is yours to follow."),
+]
 
-COACHED_FAQ = [
-    ("Is there a call every week?",
-     "No. Block Coaching is built around the work and the why, delivered in writing so you can go "
-     "back to it. If you want calls, WhatsApp and race-day strategy built together, that is "
-     "Coached by Tom."),
-    ("How often do you review my training?",
-     "Once a month. Each cycle is three weeks of training then a rest week, and the rest week "
-     "is when I review the block, write your feedback and build the next one. There is no "
-     "per-session feedback in between."),
-    ("What if my numbers change or life gets in the way?",
-     "The plan moves. When your data shifts or a week falls apart, the next block reflects it. "
-     "That is the point of building it block by block instead of all at once."),
-    ("Which sports do you coach?",
+# The panel under the sport and female heroes. Each line also appears on the
+# Bespoke Training Plan page itself (the "What's included" list), so the panel
+# never says anything the page does not.
+PLAN_PANEL_LINES = [
+    "I build your whole plan myself, around your event, your week and your kit.",
+    "Loaded onto your TrainingPeaks calendar in one go, from an opening testing block "
+    "to race week.",
+    "One payment by bank transfer. No subscription and nothing to cancel.",
+]
+BESPOKE_INCLUDED = PLAN_PANEL_LINES + [
+    "Tests built into the plan, with week notes that show you how to set your own "
+    "training zones.",
+    "Works with a free TrainingPeaks Basic account.",
+]
+
+BESPOKE_FAQ = [
+    ("What does it cost?",
+     "£250, one-off. I send you an invoice and you pay it by bank transfer directly to "
+     "Horsepower Coaching. There is no monthly fee and nothing to cancel."),
+    ("What do you need to know to build it?",
+     "Your event, your availability by day, your fixed commitments and any trips, your kit "
+     "and whether you train with power indoors or outdoors, any injuries, your training "
+     "history, and your pool and open water access if you swim."),
+    ("Do I need TrainingPeaks Premium?",
+     "No. The free Basic TrainingPeaks account is fine. You connect it to Horsepower Coaching "
+     "and the whole plan is loaded onto your calendar."),
+    ("How do I set my training zones?",
+     "The plan opens with a testing block. The week notes explain how to set your own zones "
+     "from those tests, and the sessions after that work from them."),
+    ("Will you check in or change the plan as I go?",
+     "No. It is fit and forget: no ongoing feedback, no check-ins, no reviews and no "
+     "adjustments once the plan is on your calendar. If you want a coach reading your "
+     "sessions and moving the plan with you, that is Coached by Tom."),
+    ("Which sports do you build plans for?",
      "Triathlon across every distance, road and ultra running, and cycling from sportives to "
      "ultra-distance. If you have a target event, I can build for it."),
-    ("Can I message you between blocks?",
-     "Leave notes on your sessions in TrainingPeaks and I read every one in the rest week, as "
-     "part of the block review. There is no back and forth in between. If you want my time day "
-     "to day, that is Coached by Tom."),
-    ("Is TrainingPeaks Premium included?",
-     "No. Block Coaching is delivered to your own TrainingPeaks account. A free TrainingPeaks "
-     "Premium account comes with Coached by Tom."),
-    (MIN_TERM_Q,
-     "Yes. Block Coaching has a three-month minimum, the same as Coached by Tom. After those first "
-     "three months it runs month to month, and either of us can end it by giving at least one "
-     "month's notice in writing. An email is fine. Three months is three full cycles of "
-     "training, review and the next block built from what you actually did, which is enough "
-     "time for the plan to show you what it does."),
+    ("How is it different from a Plan Store plan?",
+     "A Plan Store plan is written for an event and a goal, and you fit your week around it. "
+     "A Bespoke Training Plan is written for you: your event, your days, your commitments, "
+     "your trips and your kit."),
     ("Can I upgrade later?",
      "Yes. If you want me directly, you can move to Coached by Tom when a place is open."),
 ]
 
+# Phrases that promise after service. None may appear on the Bespoke Training
+# Plan page (gate 18d), because the offer has none.
+BESPOKE_FORBIDDEN = ("let me know", "i'll adjust", "i will adjust", "questions any time",
+                     "any time", "rest week", "review the block", "a month", "£120",
+                     "feedback each block", "block coaching")
 
-def render_coached(cat) -> str:
+
+def render_bespoke(cat) -> str:
     faq_html = "".join(
         f'<details class="faq"{" open" if i == 0 else ""}><summary>{esc(q)}</summary>'
         f'<p>{esc(a)}</p></details>'
-        for i, (q, a) in enumerate(COACHED_FAQ))
+        for i, (q, a) in enumerate(BESPOKE_FAQ))
+    steps = "".join(f"<li><strong>{esc(t)}</strong>{esc(d)}</li>" for t, d in BESPOKE_STEPS)
+    included = "".join(f"<li>{esc(s)}</li>" for s in BESPOKE_INCLUDED)
+    apply_href = esc(contact_url("bespoke-plan"))
     body = f"""<main id="main">
 <section class="hero" style="padding:60px 0 64px">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--teal-soft)">{esc(TIER2_NAME)} &middot; &pound;120 a month</p>
-    <h1>A plan I build for you, block by block</h1>
-    <p class="lede">{esc(COACHED_INTRO)}</p>
-    <div class="cta-row"><a class="btn" href="{esc(contact_url('plan-only'))}"{ga("cta", label=CTA_APPLY_PLAN, location="hero")}>{esc(CTA_APPLY_PLAN)}</a>
+    <p class="eyebrow" style="color:var(--teal-soft)">{esc(TIER2_NAME)} &middot; &pound;250, one-off</p>
+    <h1>Your whole plan, built for you and your race</h1>
+    <p class="lede">{esc(BESPOKE_INTRO)}</p>
+    <div class="cta-row"><a class="btn" href="{apply_href}"{ga("cta", label=CTA_APPLY_PLAN, location="hero")}>{esc(CTA_APPLY_PLAN)}</a>
       {_rating_html(link=True)}</div>
   </div>
 </section>
@@ -1673,17 +1732,12 @@ def render_coached(cat) -> str:
 
 <section>
   <div class="wrap">
-    <h2>What you get for &pound;120 a month</h2>
+    <h2>How it works</h2>
     <div class="side-fig-grid side-fig-grid--balanced">
       <div>
-        <p class="section-intro">{esc(TIER_COACHED_BODY)}</p>
-        <p class="section-intro">{esc(TIER_COACHED_BODY_2)}</p>
-        <ol class="step-list">
-          <li><strong>It starts with you</strong>A proper intake: your target event, your history, your week, your numbers and the hours you actually have.</li>
-          <li><strong>Your plan arrives block by block</strong>Three weeks of training built around your life and your event, delivered to your TrainingPeaks account, so the plan stays current with how your training is actually going rather than a whole year written on day one.</li>
-          <li><strong>A rest week, and one review a month</strong>The fourth week is a rest week. In it I go through the whole block against what was asked, using your actual data and the notes you leave on your sessions, tell you straight what I see, and build the next block from it. One review a month, in writing, so you can go back to it.</li>
-          <li><strong>A race plan before every start line</strong>Pacing, fuelling and strategy for your event, in your hands before you get there.</li>
-        </ol>
+        <p class="section-intro">{esc(TIER_BESPOKE_BODY)}</p>
+        <p class="section-intro">{esc(TIER_BESPOKE_BODY_2)}</p>
+        <ol class="step-list">{steps}</ol>
       </div>
       <figure class="photo-fig photo-fig--port">{img("coached-hamburg-finish")}
         <figcaption>A Horsepower athlete finishing IRONMAN Hamburg</figcaption></figure>
@@ -1692,6 +1746,18 @@ def render_coached(cat) -> str:
 </section>
 
 <section class="alt">
+  <div class="wrap">
+    <div class="pricing-card">
+      <p class="eyebrow">{esc(TIER2_NAME)}</p>
+      <div class="pricing-figure"><span class="amount">&pound;250</span><span class="per">one-off</span></div>
+      <ul class="pricing-points">{included}</ul>
+      <p style="margin-top:6px"><a class="btn" href="{apply_href}"{ga("cta", label=CTA_APPLY_PLAN, location="pricing_card")}>{esc(CTA_APPLY_PLAN)}</a></p>
+      <p class="pricing-note">There are no bank details on this site. Send an enquiry and I reply with an invoice.</p>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap content-grid two">
     <div>
       <h2>Honest answers</h2>
@@ -1699,8 +1765,8 @@ def render_coached(cat) -> str:
     </div>
     <div>
       <div class="callout">
-        <h2>Where it differs from full coaching</h2>
-        <p>There are no scheduled calls and I am not on call day to day. What you get is a programme I build around your life and your event, with one proper review a month: at the end of every three week block, in the rest week, I go through the sessions you actually did and build the next block from them. If you want me in your corner for all of it, look at Coached by Tom.</p>
+        <h2>Where it differs from coaching</h2>
+        <p>A Bespoke Training Plan is built once, for you, and handed over whole. There are no calls, no messages, no feedback and no changes once it is on your calendar, which is why it is a single payment of &pound;250 and not a monthly fee. If you want me in your corner for all of it, look at Coached by Tom.</p>
         <p style="margin-top:18px"><a class="btn on-dark ghost" href="{BASE_PATH}/coaching/"{ga("cta", label="Coached by Tom", location="faq_aside")}>Coached by Tom</a></p>
       </div>
     </div>
@@ -1712,14 +1778,13 @@ def render_coached(cat) -> str:
 <section>
   <div class="wrap">
     <h2>Ready to start?</h2>
-    <p class="section-intro">Tell me about your event and your season and I'll take it from there.</p>
-    <p style="margin-top:18px"><a class="btn" href="{esc(contact_url('plan-only'))}"{ga("cta", label=CTA_APPLY_PLAN, location="closing")}>{esc(CTA_APPLY_PLAN)}</a></p>
+    <p class="section-intro">Tell me your event through the contact form and I'll reply with your invoice and the questions I need answered to build your plan.</p>
+    <p style="margin-top:18px"><a class="btn" href="{apply_href}"{ga("cta", label=CTA_APPLY_PLAN, location="closing")}>{esc(CTA_APPLY_PLAN)}</a></p>
   </div>
 </section>
-{quote_block("coached")}
 </main>"""
-    desc = ("Block Coaching with Tom Cooling, £120 a month. Three weeks of training, then a rest week "
-            "where I review your block and build the next one. Race plan included.")
+    desc = ("A Bespoke Training Plan from Tom Cooling, £250 one-off. Built for your event and "
+            "your week, and loaded whole onto your TrainingPeaks calendar.")
     # Gate 18g: the description must fit the 158 character snippet budget.
     assert len(esc(desc)) <= 158, len(esc(desc))
     faq_ld = {
@@ -1727,16 +1792,18 @@ def render_coached(cat) -> str:
         "mainEntity": [
             {"@type": "Question", "name": q,
              "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in COACHED_FAQ]}
+            for q, a in BESPOKE_FAQ]}
     svc = service_node(
         TIER2_NAME,
-        f"{COACHED_INTRO} A race plan before every start line is included.",
-        "/coached/", monthly_price="120.00")
+        (f"{BESPOKE_INTRO} Built by Tom Cooling around the athlete's availability by day, "
+         "fixed commitments, trips, kit, injuries, history and pool and open water access. "
+         "Fit and forget: no ongoing feedback or adjustments."),
+        TIER2_PATH, one_off_price="250.00")
     extra = ld_script([
         breadcrumb_node([("Home", "/"), (TIER2_NAME, None)]), svc, faq_ld])
-    return page("coached", f"{TIER2_NAME} | £120 a month | Horsepower Coaching", desc,
-                prod_url("/coached/"), body, og_image_name="hero-torridon-ridge", extra=extra,
-                page_type="tier_plan_only", tier="plan_only")
+    return page("bespoke", f"{TIER2_NAME} | £250 one-off | Horsepower Coaching", desc,
+                prod_url(TIER2_PATH), body, og_image_name="hero-torridon-ridge", extra=extra,
+                page_type="tier_bespoke_plan", tier="bespoke_plan")
 
 
 CTA_ASK_TOM = "Ask about a Coached by Tom place"
@@ -1867,7 +1934,7 @@ def render_coaching(cat) -> str:
         <li>Limited places, taken one at a time</li>
       </ul>
       <p style="margin-top:6px"><a class="btn" href="{esc(contact_url('coached-by-tom'))}"{ga("cta", label="Apply for Coached by Tom", location="pricing_card")}>Apply for Coached by Tom</a></p>
-      <p class="pricing-note">Want the same plan without the day to day contact? <a href="{BASE_PATH}/coached/"{ga("cta", label=f"{TIER2_NAME} is £120 a month", location="pricing_note")}>{esc(TIER2_NAME)} is &pound;120 a month</a>.</p>
+      <p class="pricing-note">Want a plan built for you, without the ongoing coaching? <a href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=f"A {TIER2_NAME} is {TIER2_PRICE}, one-off", location="pricing_note")}>A {esc(TIER2_NAME)} is &pound;250, one-off</a>.</p>
     </div>
   </div>
 </section>
@@ -1900,7 +1967,7 @@ def render_coaching(cat) -> str:
                 tier="coached_by_tom")
 
 
-CTA_EXPLORE_PLAN = "Explore Block Coaching"
+CTA_EXPLORE_PLAN = "Explore the Bespoke Training Plan"
 
 
 def render_about(cat) -> str:
@@ -1993,10 +2060,11 @@ def render_about(cat) -> str:
 <section class="alt about-cta">
   <div class="wrap">
     <h2>Train with Tom</h2>
-    <p class="section-intro">Start your journey with a plan built for your race, get coached
-    from £120 a month, or ask about a limited place with me directly.</p>
+    <p class="section-intro">Start your journey with a Bespoke Training Plan I build around your
+    race and your week for &pound;250, pick a proven plan from the Plan Store, or ask about a
+    limited place with me directly.</p>
     <div class="cta-row" style="margin-top:20px">
-      <a class="btn" href="{BASE_PATH}/coached/"{ga("cta", label=CTA_EXPLORE_PLAN, location="closing")}>{esc(CTA_EXPLORE_PLAN)}</a>
+      <a class="btn" href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=CTA_EXPLORE_PLAN, location="closing")}>{esc(CTA_EXPLORE_PLAN)}</a>
       <a class="btn ghost" href="{BASE_PATH}/plans/"{ga("cta", label="Browse plans", location="closing")}>Browse plans</a>
     </div>
   </div>
@@ -2171,7 +2239,7 @@ def render_female(cat) -> str:
   <div class="wrap feature-grid">
     <div class="feature-media">{img("female-trail")}</div>
     <div class="feature-copy">
-      <p class="eyebrow">{esc(TIER2_NAME)} and Coached by Tom</p>
+      <p class="eyebrow">Coached by Tom</p>
       <h2>Genuinely cycle-aware coaching</h2>
       <p class="section-intro">This is where female-specific training stops being a label and
       gets personal. When I coach you, three things happen that a downloadable plan can't.</p>
@@ -2185,8 +2253,7 @@ def render_female(cat) -> str:
       female-specific performance development, built from years of working with female athletes
       from first finish lines to the front of the race.</p>
       <p style="margin-top:20px">
-        <a class="btn btn--plan" href="{BASE_PATH}/coached/"{ga("cta", label=CTA_EXPLORE_PLAN, location="feature_coaching")}>{esc(CTA_EXPLORE_PLAN)}</a>
-        <a class="btn btn--tom" href="{BASE_PATH}/coaching/" style="margin-left:10px"{ga("cta", label=CTA_GET, location="feature_coaching")}>{esc(CTA_GET)}</a>
+        <a class="btn btn--tom" href="{BASE_PATH}/coaching/"{ga("cta", label=CTA_GET, location="feature_coaching")}>{esc(CTA_GET)}</a>
       </p>
     </div>
   </div>
@@ -2223,12 +2290,12 @@ def render_female(cat) -> str:
     <div class="card-grid card-grid--female2x2" style="margin-top:26px">{plan_cards}</div>
     <div class="callout callout--wide" style="margin-top:34px">
       <h2>Want it built around your body?</h2>
-      <p>Pick your way in. Start with a proven plan off the shelf, have me write and read your
-      training block by block, or go all in with a coach in your corner for all of it. Whichever
-      path you choose, the training bends around your physiology, your event and your life.</p>
+      <p>Pick your way in. Start with a proven plan off the shelf, have me build your whole plan
+      around your event and your week, or go all in with a coach in your corner for all of it.
+      If in doubt, start with a Bespoke Training Plan.</p>
       <div class="tier-cta-row">
         <a class="btn btn--store" href="{BASE_PATH}/plans/"{ga("cta", label="Plan Store", location="callout")}>Plan Store</a>
-        <a class="btn btn--plan" href="{BASE_PATH}/coached/"{ga("cta", label=TIER2_NAME, location="callout")}>{esc(TIER2_NAME)}</a>
+        <a class="btn btn--plan" href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=TIER2_NAME, location="callout")}>{esc(TIER2_NAME)}</a>
         <a class="btn btn--tom" href="{BASE_PATH}/coaching/"{ga("cta", label="Coached by Tom", location="callout")}>Coached by Tom</a>
       </div>
     </div>
@@ -2268,7 +2335,7 @@ BANNER_SLOTS = [
               "coached-tom-dolomites-arch; the alternates below are here for you to override.",
      "eyebrow": "Coached by Tom · £185 a month · Limited places",
      "headline": "A coach in your corner for all of it",
-     "lede": ("Everything in Block Coaching, plus me. Calls when you need them, WhatsApp when it is "
+     "lede": ("A plan built around you, plus me. Calls when you need them, WhatsApp when it is "
               "urgent, and a coach who knows your story, not just your data."),
      "candidates": ["coached-tom-dolomites-arch",
                     ("tom-alps-finish", "Alternate: Tom riding into the Haute Route Alps stage finish"),
@@ -2294,8 +2361,8 @@ BANNER_SLOTS = [
                     ("plans-pyrenees-switchback", "Alternate: lone rider on a Pyrenean switchback"),
                     ("hero-alps", "Alternate: cyclist climbing high above an alpine valley"),
                     "plans-pyrenees-dawn", "hero-welsh-climb", "alpine-ridge", "coached-band"]},
-    {"id": "coached-top", "kind": "band", "name": "Block Coaching (£120), top banner",
-     "where": "The full-width band under the hero on the Block Coaching page. Ships live as "
+    {"id": "bespoke-top", "kind": "band", "name": "Bespoke Training Plan, top banner",
+     "where": "The full-width band under the hero on the Bespoke Training Plan page. Ships live as "
               "hero-torridon-ridge; the alternates below are here for you to override.",
      "candidates": ["hero-torridon-ridge", "alpine-ridge", "plans-pyrenees-switchback",
                     "coached-band"]},
@@ -2557,24 +2624,18 @@ def render_contact_thanks(cat) -> str:
 # and /cycling-coaching URLs (the _redirects map sends the old no-slash URLs
 # here). Each targets its head term + Clevedon/UK, then funnels to the three
 # tiers. Not a duplicate of the tiers page; a focused door in.
-# WS-SITE29 (Tom 2026-10-26, Ads review): sport landing pages send the hero
-# straight to the Block Coaching enquiry and show the offer under the hero. Each
-# panel line is lifted verbatim from /coached/ (TIER_COACHED_BODY and the step
-# list), so no new claim is made.
+# WS-SITE29 (Tom 2026-10-26, Ads review), updated Tom 2026-12-08: sport landing
+# pages send the hero straight to the Bespoke Training Plan enquiry and show the
+# offer under the hero. The panel lines (PLAN_PANEL_LINES, defined with the
+# Bespoke Training Plan page) are also on that page, so no new claim is made.
 CTA_WHATS_INCLUDED = "What's included"
-PLAN_PANEL_PRICE = "£120 a month"
-PLAN_PANEL_LINES = [
-    "I write your programme myself, block by block, exactly the way I do for my "
-    "fully coached athletes.",
-    "One review a month, in writing, so you can go back to it.",
-    "A race plan before every start line.",
-]
+PLAN_PANEL_PRICE = f"{TIER2_PRICE}, one-off"
 
 
 def _sport_hero_ctas():
-    return (f'<a class="btn" href="{esc(contact_url("plan-only"))}"'
+    return (f'<a class="btn" href="{esc(contact_url("bespoke-plan"))}"'
             f'{ga("cta", label=CTA_APPLY_PLAN, location="hero")}>{esc(CTA_APPLY_PLAN)}</a>\n'
-            f'      <a class="btn on-dark ghost" href="{BASE_PATH}/coached/"'
+            f'      <a class="btn on-dark ghost" href="{BASE_PATH}{TIER2_PATH}"'
             f'{ga("cta", label=CTA_WHATS_INCLUDED, location="hero")}>{esc(CTA_WHATS_INCLUDED)}</a>')
 
 
@@ -2593,7 +2654,7 @@ def _plan_panel():
 def _funnel_cards():
     tiers = [
         (TIER1_NAME, 'From &pound;39.99,<span class="price-qual"> one-off</span>', SUPPORT_LEVELS[0][1], "/plans/", "Browse the plans"),
-        (TIER2_NAME, "&pound;120 a month", SUPPORT_LEVELS[1][1], "/coached/", "How Block Coaching works",
+        (TIER2_NAME, '&pound;250,<span class="price-qual"> one-off</span>', SUPPORT_LEVELS[1][1], TIER2_PATH, "See the Bespoke Training Plan",
          "If in doubt, start here"),
         ("Coached by Tom", "&pound;185 a month", SUPPORT_LEVELS[2][1], "/coaching/", "Coach with Tom"),
     ]
@@ -2639,8 +2700,8 @@ def render_sport_landing(*, slug, h1, eyebrow, hero_img, og_name, title, desc,
   <div class="wrap">
     <p class="eyebrow">Three ways to train with Horsepower</p>
     <h2>{esc(funnel_heading)}</h2>
-    <p class="section-intro">Pick the level of support that fits: a proven plan you run yourself,
-    a bespoke plan with feedback each block, or the full coaching relationship.</p>
+    <p class="section-intro">Pick the level of support that fits: a proven plan off the shelf,
+    a whole plan I build around you, or the full coaching relationship.</p>
     <div class="tier-grid">{_funnel_cards()}</div>
   </div>
 </section>
@@ -3048,8 +3109,8 @@ def render_blog_post(p):
     <div class="callout" style="margin-top:30px">
       <p class="eyebrow" style="color:var(--teal-soft)">Train with Horsepower</p>
       <p>If that is how you like your coaching, straight and built for your race, take a look at the
-      <a class="link-plain on-dark" href="{BASE_PATH}/plans/"{ga("cta", label="training plans", location="post_callout")}>training plans</a> or see
-      <a class="link-plain on-dark" href="{BASE_PATH}/coached/"{ga("cta", label="how coaching works", location="post_callout")}>how coaching works</a>.</p>
+      <a class="link-plain on-dark" href="{BASE_PATH}/plans/"{ga("cta", label="training plans", location="post_callout")}>training plans</a> or have me build you a
+      <a class="link-plain on-dark" href="{BASE_PATH}{TIER2_PATH}"{ga("cta", label=TIER2_NAME, location="post_callout")}>{esc(TIER2_NAME)}</a>.</p>
     </div>
   </article>
 </section>
@@ -3095,14 +3156,14 @@ def render_blog_post(p):
 # out of sync, and the surname / domestiq / em-dash gates cover it like any other
 # output.
 # The ten key URLs advertised to crawlers, in the order the spec lists them.
-LLMS_KEY_PATHS = ["/", "/coaching/", "/coached/", "/plans/", "/female-performance/",
+LLMS_KEY_PATHS = ["/", "/coaching/", TIER2_PATH, "/plans/", "/female-performance/",
                   "/triathlon-coaching/", "/cycling-coaching/", "/about/", "/blog/",
                   "/contact/"]
 
 
 def _tier_price_amounts():
     """The pound amount for each home tier card, unescaped exactly as the site
-    states it (["£39.99", "£120", "£185"]). Derived, never hand-typed."""
+    states it (["£39.99", "£250", "£185"]). Derived, never hand-typed."""
     amounts = []
     for c in HOME_TIER_CARDS:
         m = re.search(r"£\d[\d.]*", html.unescape(c["price_main"]))
@@ -3113,7 +3174,7 @@ def _tier_price_amounts():
 def render_llms_txt(cat) -> str:
     total = cat["stats"]["total"]
     store_amt, plan_amt, tom_amt = _tier_price_amounts()
-    names = [c["name"] for c in HOME_TIER_CARDS]   # Plan Store / Plan Only / Coached by Tom
+    names = [c["name"] for c in HOME_TIER_CARDS]   # Plan Store / Bespoke Training Plan / Coached by Tom
 
     lines = []
     lines.append("# Horsepower Coaching")
@@ -3131,9 +3192,12 @@ def render_llms_txt(cat) -> str:
         f"- {names[0]}: training plans from {store_amt}, one-off. {total} plans, each written "
         "for a specific target race and goal and delivered through TrainingPeaks.")
     lines.append(
-        f"- {names[1]}: {plan_amt} a month. A bespoke plan built for you block by block: three "
-        "weeks of training, then a rest week in which Tom reviews the block, writes feedback and "
-        "builds the next one. One review a month, no calls.")
+        f"- {names[1]}: {plan_amt}, one-off, paid by bank transfer on Tom's invoice. A training "
+        "plan Tom builds for your event around your availability by day, fixed commitments, "
+        "trips, kit, injuries, history and pool and open water access, loaded whole onto your "
+        "TrainingPeaks calendar (a free Basic account is fine) from an opening testing block to "
+        "race week. Fit and forget: you set your own zones from the built-in tests, and there "
+        "is no ongoing feedback, no check-ins and no adjustments.")
     lines.append(
         f"- {names[2]}: {tom_amt} a month. Full one to one coaching with weekly feedback. "
         "15 places only.")
@@ -3198,7 +3262,7 @@ def build():
     write("index.html", render_home(cat), written)
     write("plans/index.html", render_plans_index(cat), written)
     write("female-performance/index.html", render_female(cat), written)
-    write("coached/index.html", render_coached(cat), written)
+    write(TIER2_PATH.strip("/") + "/index.html", render_bespoke(cat), written)
     write("coaching/index.html", render_coaching(cat), written)
     write("about/index.html", render_about(cat), written)
     write("contact/index.html", render_contact(cat), written)
@@ -3228,7 +3292,7 @@ def build():
                   ("/female-performance/", "weekly", "0.9"),
                   ("/triathlon-coaching/", "monthly", "0.8"),
                   ("/cycling-coaching/", "monthly", "0.8"),
-                  ("/coached/", "monthly", "0.8"),
+                  (TIER2_PATH, "monthly", "0.8"),
                   ("/coaching/", "monthly", "0.8"), ("/about/", "monthly", "0.6"),
                   ("/blog/", "weekly", "0.7"),
                   ("/contact/", "monthly", "0.5"),
@@ -3304,6 +3368,12 @@ def build():
         "/the-foundry              /                        301",
         "/bespoke-wheelbuilding    /                        301",
         "/equality-development-1   /female-performance/     301",
+        "",
+        "# Tom 2026-12-08: the old /coached/ tier page is replaced by the Bespoke",
+        "# Training Plan. Google Ads and old links still point at /coached/.",
+        "# Netlify matches with or without the trailing slash, so one rule covers",
+        "# /coached and /coached/ (query strings such as gclid are passed through).",
+        f"/coached                  {TIER2_PATH}   301",
         "",
         "# Blog: the old GoDaddy URLs were /blog and /blog/f/<slug> (no trailing",
         "# slash). Send them to the new trailing-slash pages so ranking is kept.",
@@ -3417,8 +3487,9 @@ def run_gates(cat, written):
     # Gate 2: every approved (verbatim-locked) copy string appears byte-exact
     # somewhere in the built HTML. Tom's voice is locked here (WS-SITE12 de-AI
     # rewrite): the gate tracks the constants, so a copy edit updates the gate in
-    # the same file. Copy A/E live on home; B on home + /plans/; C on home +
-    # /coached/; D on home + /coaching/. All are validated across the whole site.
+    # the same file. Copy A/E live on home; B on home + /plans/; the Bespoke
+    # Training Plan copy on /bespoke-training-plan/; D on home + /coaching/. All are
+    # validated across the whole site.
     all_html = "".join(v for k, v in written.items() if k.endswith(".html"))
     for s in VERBATIM_REQUIRED:
         if esc(s) not in all_html and s not in all_html:
@@ -4015,16 +4086,21 @@ def run_gates(cat, written):
                 errors.append(f"18b: unknown ?option={v!r} in {path}")
         if content.count(bare_contact) != 2:
             errors.append(f"18b: {path} has {content.count(bare_contact)} bare contact links, want 2")
-    coached_html = written.get("coached/index.html", "")
+    bespoke_path = TIER2_PATH.strip("/") + "/index.html"
+    bespoke_html = written.get(bespoke_path, "")
     coaching_html = written.get("coaching/index.html", "")
-    if coached_html.count(f'href="{BASE_PATH}/contact/?option=plan-only"') != 2:
-        errors.append("18b: coached/index.html must link ?option=plan-only exactly twice")
-    if "?option=coached-by-tom" in coached_html:
-        errors.append("18b: coached/index.html links ?option=coached-by-tom")
+    if not bespoke_html:
+        errors.append(f"18b: {bespoke_path} missing")
+    if "coached/index.html" in written:
+        errors.append("18b: the retired /coached/ page is still built")
+    if bespoke_html.count(f'href="{BASE_PATH}/contact/?option=bespoke-plan"') != 3:
+        errors.append(f"18b: {bespoke_path} must link ?option=bespoke-plan exactly 3 times")
+    if "?option=coached-by-tom" in bespoke_html:
+        errors.append(f"18b: {bespoke_path} links ?option=coached-by-tom")
     if coaching_html.count(f'href="{BASE_PATH}/contact/?option=coached-by-tom"') != 3:
         errors.append("18b: coaching/index.html must link ?option=coached-by-tom exactly 3 times")
-    if "?option=plan-only" in coaching_html:
-        errors.append("18b: coaching/index.html links ?option=plan-only")
+    if "?option=bespoke-plan" in coaching_html:
+        errors.append("18b: coaching/index.html links ?option=bespoke-plan")
 
     # 18c: analytics.js whitelist matches the build, and the preselect script
     # ships on /contact/ only.
@@ -4044,63 +4120,80 @@ def run_gates(cat, written):
         if CONTACT_PRESELECT_JS in content or "URLSearchParams" in content:
             errors.append(f"18c: preselect script or URLSearchParams found in {path}")
 
-    # 18d: the monthly review rhythm on /coached/ and in llms.txt.
+    # 18d (Tom 2026-12-08): the Bespoke Training Plan is one-off and fit and
+    # forget. Its page, Service JSON-LD and llms.txt state the one-off price and
+    # the whole plan at once; the page never promises after service; and nothing
+    # in the built output still sells Block Coaching or a £120 price.
     def _body_text(doc):
         doc = re.sub(r"<head\b.*?</head>", " ", doc, flags=re.S)
         doc = re.sub(r"<script\b.*?</script>", " ", doc, flags=re.S)
         return html.unescape(re.sub(r"<[^>]+>", " ", doc))
-    ctext = _body_text(coached_html)
-    if ctext.lower().count("rest week") < 4:
-        errors.append(f"18d: coached page says 'rest week' {ctext.lower().count('rest week')} times, want >= 4")
-    if ctext.lower().count("three weeks of training") < 2:
-        errors.append("18d: coached page must say 'three weeks of training' at least twice")
-    if "one review a month" not in ctext.lower():
-        errors.append("18d: coached page missing 'one review a month'")
-    m = re.search(r'<meta name="description" content="([^"]*)"', coached_html)
-    coached_desc = html.unescape(m.group(1)) if m else ""
-    if "rest week" not in coached_desc:
-        errors.append("18d: coached meta description missing 'rest week'")
-    svc_desc = ""
-    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', coached_html, re.S):
+    bmain = re.search(r'<main id="main">.*?</main>', bespoke_html, re.S)
+    btext = re.sub(r"\s+", " ", _body_text(bmain.group(0) if bmain else "")).lower()
+    for tok in ("£250", "one-off", "bank transfer", "invoice", "trainingpeaks",
+                "basic", "testing block", "race week", "fit and forget",
+                "set your own training zones"):
+        if tok not in btext:
+            errors.append(f"18d: bespoke page missing {tok!r}")
+    for tok in BESPOKE_FORBIDDEN:
+        if re.search(r"\b" + re.escape(tok) + r"\b", btext):
+            errors.append(f"18d: bespoke page carries after-service or old-tier wording {tok!r}")
+    for s in PLAN_PANEL_LINES:
+        if s.lower() not in btext:
+            errors.append(f"18d: bespoke page missing the panel line {s[:40]!r}")
+    m = re.search(r'<meta name="description" content="([^"]*)"', bespoke_html)
+    bespoke_desc = html.unescape(m.group(1)) if m else ""
+    if "£250 one-off" not in bespoke_desc:
+        errors.append("18d: bespoke meta description missing '£250 one-off'")
+    svc = None
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', bespoke_html, re.S):
         data = json.loads(raw)
         nodes = data if isinstance(data, list) else data.get("@graph", [data])
         for n in nodes:
             if isinstance(n, dict) and n.get("@type") == "Service":
-                svc_desc = n.get("description", "")
-    if "rest week" not in svc_desc:
-        errors.append("18d: coached Service JSON-LD description missing 'rest week'")
-    if "rest week" not in written.get("llms.txt", ""):
-        errors.append("18d: llms.txt missing 'rest week'")
-    for tok in ("Feedback at the end of every block", "at the end of the block, as part of the review"):
-        if tok in coached_html:
-            errors.append(f"18d: coached page still carries {tok!r}")
+                svc = n
+    offer = (svc or {}).get("offers", {})
+    if not (offer.get("@type") == "Offer" and offer.get("price") == "250.00"
+            and offer.get("priceCurrency") == "GBP" and "priceSpecification" not in offer):
+        errors.append(f"18d: bespoke Service offer is {offer}, want a one-off Offer of 250.00 GBP")
+    llms = written.get("llms.txt", "")
+    if f"{TIER2_NAME}: £250, one-off" not in llms or "no adjustments" not in llms:
+        errors.append("18d: llms.txt does not state the one-off, fit and forget offer")
+    for path, content in written.items():
+        if path.startswith("assets/"):
+            continue
+        low = content.lower()
+        for tok in ("block coaching", "£120", "&pound;120", "120.00"):
+            if tok in low:
+                errors.append(f"18d: {path} still carries {tok!r}")
 
-    # 18e: Plan Only leads the CTAs and the nav.
+    # 18e: the Bespoke Training Plan leads the CTAs and the nav.
     home_html = written.get("index.html", "")
     i_hero = home_html.find('<section class="hero')
     hero = home_html[i_hero:home_html.find("</section>", i_hero)] if i_hero >= 0 else ""
     hero_hrefs = re.findall(r'<a class="btn[" ][^>]*?href="([^"]*)"', hero)
-    if hero_hrefs[:2] != [f"{BASE_PATH}/coached/", f"{BASE_PATH}/coaching/"]:
-        errors.append(f"18e: home hero buttons point at {hero_hrefs[:2]}, want /coached/ then /coaching/")
+    if hero_hrefs[:2] != [f"{BASE_PATH}{TIER2_PATH}", f"{BASE_PATH}/coaching/"]:
+        errors.append(f"18e: home hero buttons point at {hero_hrefs[:2]}, want {TIER2_PATH} then /coaching/")
     for path, content in html_pages.items():
         m = re.search(r'<nav class="site-nav".*?</nav>', content, re.S)
         if not m:
             errors.append(f"18e: {path} has no header nav")
             continue
-        i_po = m.group(0).find(f'href="{BASE_PATH}/coached/"')
+        i_po = m.group(0).find(f'href="{BASE_PATH}{TIER2_PATH}"')
         i_tom = m.group(0).find(f'href="{BASE_PATH}/coaching/"')
         if not (0 <= i_po < i_tom):
-            errors.append(f"18e: {path} nav does not put Block Coaching before Coached by Tom")
+            errors.append(f"18e: {path} nav does not put {TIER2_NAME} before Coached by Tom")
     if "Not quite ready" in coaching_html:
         errors.append("18e: coaching page still says 'Not quite ready'")
     for path in ("index.html", "triathlon-coaching/index.html", "cycling-coaching/index.html"):
         n = written.get(path, "").count('class="tier-flag"')
         if n != 1:
             errors.append(f"18e: {path} carries {n} tier flags, want 1")
-    # WS-SITE29: the sport pages' first CTA is now the Block Coaching enquiry itself.
-    for path, want in (("about/index.html", f"{BASE_PATH}/coached/"),
-                       ("triathlon-coaching/index.html", contact_url("plan-only")),
-                       ("cycling-coaching/index.html", contact_url("plan-only"))):
+    # WS-SITE29, Tom 2026-12-08: the sport pages' first CTA is the Bespoke
+    # Training Plan enquiry itself; about leads with the Bespoke Training Plan page.
+    for path, want in (("about/index.html", f"{BASE_PATH}{TIER2_PATH}"),
+                       ("triathlon-coaching/index.html", contact_url("bespoke-plan")),
+                       ("cycling-coaching/index.html", contact_url("bespoke-plan"))):
         m = re.search(r'<div class="cta-row"[^>]*>\s*<a [^>]*?href="([^"]*)"', written.get(path, ""))
         if not m or html.unescape(m.group(1)) != want:
             errors.append(f"18e: {path} first cta-row anchor does not point at {want}")
@@ -4114,22 +4207,14 @@ def run_gates(cat, written):
     if PRIVACY_NO_PII_LINE not in priv_text:
         errors.append("18f: privacy page missing the no-PII sentence")
 
-    # 18g: the /coached/ description fits the snippet budget.
-    if len(coached_desc) > 158:
-        errors.append(f"18g: coached meta description is {len(coached_desc)} characters, want <= 158")
+    # 18g: the bespoke page description fits the snippet budget.
+    if len(bespoke_desc) > 158:
+        errors.append(f"18g: bespoke meta description is {len(bespoke_desc)} characters, want <= 158")
 
-    # 18h (WS-SITE27): the minimum term on /coached/ (FAQ + FAQPage JSON-LD) and /coaching/.
-    faq_qs = [q for q, _a in COACHED_FAQ]
-    if faq_qs.count(MIN_TERM_Q) != 1:
-        errors.append(f"18h: COACHED_FAQ carries MIN_TERM_Q {faq_qs.count(MIN_TERM_Q)} times, want 1")
-    elif faq_qs.index(MIN_TERM_Q) != len(COACHED_FAQ) - 2:
-        errors.append("18h: MIN_TERM_Q must sit directly before the last FAQ ('Can I upgrade later?')")
-    if "three-month minimum" not in ctext.lower():
-        errors.append("18h: coached page missing 'three-month minimum'")
-    if "one month's notice in writing" not in ctext.lower():
-        errors.append("18h: coached page missing \"one month's notice in writing\"")
+    # 18h: the bespoke FAQ ships once as an FAQPage matching BESPOKE_FAQ, and
+    # /coaching/ keeps its own three-month minimum (WS-SITE27).
     faq_nodes = []
-    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', coached_html, re.S):
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', bespoke_html, re.S):
         data = json.loads(block)
         if isinstance(data, dict) and "@graph" in data:
             data = data["@graph"]
@@ -4137,21 +4222,15 @@ def run_gates(cat, written):
             if isinstance(node, dict) and node.get("@type") == "FAQPage":
                 faq_nodes.append(node)
     if len(faq_nodes) != 1:
-        errors.append(f"18h: coached page carries {len(faq_nodes)} FAQPage nodes, want 1")
-    else:
-        main_entity = faq_nodes[0].get("mainEntity", [])
-        if len(main_entity) != len(COACHED_FAQ):
-            errors.append(f"18h: FAQPage has {len(main_entity)} questions, want {len(COACHED_FAQ)}")
-        mt = [q for q in main_entity if q.get("name") == MIN_TERM_Q]
-        if len(mt) != 1:
-            errors.append(f"18h: FAQPage carries MIN_TERM_Q {len(mt)} times, want 1")
-        elif "three-month minimum" not in mt[0].get("acceptedAnswer", {}).get("text", ""):
-            errors.append("18h: FAQPage minimum-term answer missing 'three-month minimum'")
+        errors.append(f"18h: bespoke page carries {len(faq_nodes)} FAQPage nodes, want 1")
+    elif [q.get("name") for q in faq_nodes[0].get("mainEntity", [])] != [q for q, _a in BESPOKE_FAQ]:
+        errors.append("18h: bespoke FAQPage questions do not match BESPOKE_FAQ")
     if coaching_html.count("<li>Three-month minimum</li>") != 1:
         errors.append(f"18h: coaching page carries '<li>Three-month minimum</li>' "
                       f"{coaching_html.count('<li>Three-month minimum</li>')} times, want 1")
 
-    # 18i (WS-SITE27): the two Ironman Wales posts link Plan Only before Coached by Tom.
+    # 18i (WS-SITE27): the two Ironman Wales posts link the Bespoke Training Plan
+    # before Coached by Tom.
     for slug in ("ironman-wales-2027-what-i-saw-in-tenby", "ironman-wales-how-to-beat-the-dragon"):
         path = f"blog/f/{slug}/index.html"
         m = re.search(r"<article\b.*?</article>", written.get(path, ""), re.S)
@@ -4159,20 +4238,20 @@ def run_gates(cat, written):
             errors.append(f"18i: {path} missing or has no <article>")
             continue
         own = m.group(0).split('<hr class="blog-rule">')[0]
-        c_href = f'href="{BASE_PATH}/coached/"'
+        c_href = f'href="{BASE_PATH}{TIER2_PATH}"'
         t_href = f'href="{BASE_PATH}/coaching/"'
         if c_href not in own:
-            errors.append(f"18i: {path} body has no link to /coached/")
+            errors.append(f"18i: {path} body has no link to {TIER2_PATH}")
         if t_href not in own:
             errors.append(f"18i: {path} body has no link to /coaching/")
         if c_href in own and t_href in own and own.find(c_href) > own.find(t_href):
-            errors.append(f"18i: {path} links /coaching/ before /coached/")
+            errors.append(f"18i: {path} links /coaching/ before {TIER2_PATH}")
 
-    # 19a (WS-SITE29): every sport landing page (and /female-performance/) leads its
-    # hero with Apply for Block Coaching to the plan-only contact URL, then "What's
-    # included" to /coached/, and carries the offer panel (price, the three lines,
-    # the linked Google rating) directly under the hero, before any other section.
-    plan_href = f'href="{esc(contact_url("plan-only"))}"'
+    # 19a (WS-SITE29, Tom 2026-12-08): every sport landing page (and
+    # /female-performance/) leads its hero with Get a Bespoke Training Plan to the
+    # bespoke-plan contact URL, then "What's included" to the bespoke page, and
+    # carries the offer panel (price, the three lines, the linked Google rating)
+    # directly under the hero, before any other section.
     rating_line = _rating_html(link=True)
     sport_pages = sorted(k for k, v in html_pages.items()
                          if 'data-page-type="sport_landing"' in v)
@@ -4187,8 +4266,8 @@ def run_gates(cat, written):
             continue
         hero, after = m.group(1), m.group(2)
         btns = re.findall(r'<a class="btn[^"]*" href="([^"]*)"[^>]*>([^<]*)</a>', hero)
-        want = [(html.unescape(esc(contact_url("plan-only"))), CTA_APPLY_PLAN),
-                (f"{BASE_PATH}/coached/", CTA_WHATS_INCLUDED)]
+        want = [(html.unescape(esc(contact_url("bespoke-plan"))), CTA_APPLY_PLAN),
+                (f"{BASE_PATH}{TIER2_PATH}", CTA_WHATS_INCLUDED)]
         got = [(html.unescape(h), html.unescape(t)) for h, t in btns]
         if got != want:
             errors.append(f"19a: {path} hero buttons are {got}, want {want}")
@@ -4225,10 +4304,10 @@ def run_gates(cat, written):
     if "quickest way" in contact_html:
         errors.append("19b: contact page still calls WhatsApp/Instagram the quickest way")
 
-    # 19c: /coached/ shows the linked Google rating beside its first Apply button.
-    m = re.search(r'<div class="cta-row">(.*?)</div>', coached_html, re.S)
+    # 19c: the bespoke page shows the linked Google rating beside its first CTA.
+    m = re.search(r'<div class="cta-row">(.*?)</div>', bespoke_html, re.S)
     if not m or CTA_APPLY_PLAN not in m.group(1) or rating_line not in m.group(1):
-        errors.append("19c: coached hero cta-row must carry Apply plus the Google rating line")
+        errors.append("19c: bespoke hero cta-row must carry the CTA plus the Google rating line")
 
     # 19d: chat_click fires for every WhatsApp/Instagram link with channel and
     # page_type, through the same consent-gated send() as every other event.
@@ -4265,13 +4344,14 @@ def run_gates(cat, written):
     print(f"  - Gate 17 (GA4/consent): 17a stub {'once per page, live' if GA4_ENABLED else 'absent, preview'}; "
           f"17b boot order; 17c no PII; 17d {len(tracked)} tracked elements; 17e banner; "
           f"17f en-dash; 17g thanks page; 17h privacy page")
-    print("  - Gate 18 (Block Coaching first): 18a option field; 18b ?option= links; 18c analytics "
-          "whitelist + preselect on /contact/ only; 18d monthly review copy; 18e CTA order; "
-          "18f privacy; 18g description length; 18h minimum term on /coached/ and /coaching/; "
-          "18i Wales posts link Block Coaching first")
+    print("  - Gate 18 (Bespoke Training Plan first): 18a option field; 18b ?option= links; "
+          "18c analytics whitelist + preselect on /contact/ only; 18d one-off, fit and forget "
+          "copy, no after-service wording, one-off JSON-LD offer, zero 'Block Coaching'/£120 "
+          "site-wide; 18e CTA order; 18f privacy; 18g description length; 18h bespoke FAQPage "
+          "+ minimum term on /coaching/; 18i Wales posts link the Bespoke Training Plan first")
     print(f"  - Gate 19 (sport pages convert): 19a {len(sport_pages)} sport pages + female hero "
-          f"to ?option=plan-only, price, panel lines, rating; 19b contact form first; "
-          f"19c rating beside Apply on /coached/; 19d chat_click on {len(chat_links)} chat links")
+          f"to ?option=bespoke-plan, price, panel lines, rating; 19b contact form first; "
+          f"19c rating beside the CTA on {TIER2_PATH}; 19d chat_click on {len(chat_links)} chat links")
     print(f"  - zero client surnames across all generated output (first name + initial policy)")
     ld_total = sum(len(re.findall(r'application/ld\+json', v)) for v in html_pages.values())
     print(f"  - SEO/AEO: 1 h1 + canonical(prod host) + OG/Twitter + parsing JSON-LD per page "

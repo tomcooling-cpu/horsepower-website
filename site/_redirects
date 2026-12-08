@@ -11,6 +11,12 @@
 /bespoke-wheelbuilding    /                        301
 /equality-development-1   /female-performance/     301
 
+# Tom 2026-12-08: the old /coached/ tier page is replaced by the Bespoke
+# Training Plan. Google Ads and old links still point at /coached/.
+# Netlify matches with or without the trailing slash, so one rule covers
+# /coached and /coached/ (query strings such as gclid are passed through).
+/coached                  /bespoke-training-plan/   301
+
 # Blog: the old GoDaddy URLs were /blog and /blog/f/<slug> (no trailing
 # slash). Send them to the new trailing-slash pages so ranking is kept.
 /blog                      /blog/                   301

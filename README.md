@@ -43,8 +43,9 @@ generator emits. The privacy page is `/privacy/`; the contact form posts to the
 noindex `/contact/thanks/` page, where `generate_lead` fires. The form's `option`
 field, pre-selected from `?option=` on the link that led to `/contact/`, is carried
 as `lead_option` on `contact_submit` and `generate_lead` (WS-SITE26, gate 18). Its
-four values are `plan-only`, `coached-by-tom`, `not-sure` (the default) and
-`plan-store`.
+four values are `bespoke-plan` (the Bespoke Training Plan, which replaced the
+`plan-only` Block Coaching value on 8 Dec 2026), `coached-by-tom`, `not-sure`
+(the default) and `plan-store`.
 
 ## Refreshing the catalogue
 
