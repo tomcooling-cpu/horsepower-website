@@ -149,7 +149,7 @@ DEFAULT_OG_IMAGE = "ironman-wales-finish"   # landscape fallback social image
 HERO_HEADLINE = "World class coaching, built around you and your dream."
 HERO_BODY = ("Whether it's your first Ironman, a Haute Route podium or the perfect 25 mile "
              "time trial, getting there comes down to the right training, week in week out, "
-             "at the right dose, and having the sense to adjust when life gets in the way. "
+             "at the right dose, built around the life you actually live. "
              "That's what I do, and I take your dream every bit as seriously as you do.")
 CTA_FIND = "Find your plan"
 # WS-SITE19: every CTA names the tier it leads to. This one points at /coaching/
@@ -236,6 +236,10 @@ WHICH_TOM = "Chasing something big and want a coach in your corner for all of it
 
 # The /plans/ intro is copy B, reused verbatim from the home tier card.
 PLANS_INTRO = TIER_PLANS_BODY
+
+# Tom 2026-12-08: the hero states the problem only; price and payment live further down.
+BESPOKE_HERO = ("Want a plan for your dream race written by a world class coach, but don't "
+                "want full coaching? A Bespoke Training Plan is for you.")
 
 BESPOKE_INTRO = ("A training plan I build for you, for your event and around your week. You "
                  "pay £250 once, by bank transfer, and the whole plan goes onto your "
@@ -343,7 +347,7 @@ HOME_TIER_CARDS = [
 # limited" band) and in the distilled card bullet, so no claim is lost.
 VERBATIM_REQUIRED = [
     HERO_HEADLINE, HERO_BODY, FEMALE_FIRST_BODY,
-    TIER_PLANS_BODY, TIER_BESPOKE_BODY, TIER_BESPOKE_BODY_2, BESPOKE_INTRO,
+    TIER_PLANS_BODY, TIER_BESPOKE_BODY, TIER_BESPOKE_BODY_2, BESPOKE_HERO,
     TIER_TOM_BODY, RESULTS_LINE,
     WHICH_PLANS, WHICH_COACHED, WHICH_TOM, PLANS_INTRO,
 ]
@@ -540,7 +544,7 @@ def footer() -> str:
     <div class="footer-grid">
       <div>
         <img class="footer-logo" src="{BASE_PATH}/assets/logo-white.png" alt="Horsepower Coaching" width="2041" height="803">
-        <p>Training plans and coaching built for your race, at the right dose, adjusted when life happens.</p>
+        <p>Training plans and coaching built for your race, at the right dose.</p>
         <div class="footer-social">{social_links("social-icon")}</div>
       </div>
       <div>
@@ -950,8 +954,8 @@ def img(name, cls="", lazy=True, extra=""):
 #     `tier` routes a quote to a page: "plans" | "coaching" | "about" |
 #     "female" ("" = home only). Empty entries render nothing. The old "coached"
 #     tag routed quotes to the retired Block Coaching page; the Bespoke Training
-#     Plan page (Tom 2026-12-08) shows no carousel, because those reviews praise
-#     ongoing coaching contact the one-off plan does not include.
+#     Plan page shows the home carousel: Tom 2026-12-08, the reviews speak to the
+#     quality of the coach even where they describe ongoing coaching.
 GOOGLE_REVIEW_URL = "https://share.google/50jgAKYAnnnbGCbT3"
 REVIEW_RATING = 5.0                         # verified Google Business profile
 REVIEW_COUNT = 15                           # verified Google Business profile
@@ -1720,9 +1724,9 @@ def render_bespoke(cat) -> str:
     body = f"""<main id="main">
 <section class="hero" style="padding:60px 0 64px">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--teal-soft)">{esc(TIER2_NAME)} &middot; &pound;250, one-off</p>
+    <p class="eyebrow" style="color:var(--teal-soft)">{esc(TIER2_NAME)}</p>
     <h1>Your whole plan, built for you and your race</h1>
-    <p class="lede">{esc(BESPOKE_INTRO)}</p>
+    <p class="lede">{esc(BESPOKE_HERO)}</p>
     <div class="cta-row"><a class="btn" href="{apply_href}"{ga("cta", label=CTA_APPLY_PLAN, location="hero")}>{esc(CTA_APPLY_PLAN)}</a>
       {_rating_html(link=True)}</div>
   </div>
@@ -1774,6 +1778,8 @@ def render_bespoke(cat) -> str:
 </section>
 
 <div class="media-band">{img("hero-tenby-swim", cls="media-bg")}</div>
+
+{carousel("home", subhead="What athletes say about training with Tom", include_result=False)}
 
 <section>
   <div class="wrap">
@@ -2734,7 +2740,7 @@ def render_triathlon_coaching(cat) -> str:
         "run, and a run built on the durability to hold form when you are tired. Around that sits "
         "the strength work, the fuelling you rehearse until it is boring, and the heat and "
         "race-craft preparation the bigger days demand.</p>"
-        "<p>It suits the athlete who wants a coach reading their actual sessions, not a template "
+        "<p>It suits the athlete who wants training built for them, not a template "
         "downloaded and forgotten. First-timers who want to reach the start line genuinely ready, "
         "age-groupers chasing a championship slot, and plenty of people in between. Wherever you "
         "are in the UK or further afield, the coaching is delivered online from the South West, so "
