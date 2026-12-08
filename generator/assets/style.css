@@ -29,7 +29,7 @@
   --teal-soft: #CCFBF1;
   --maxw: 1120px;
   /* WS-SITE18 tier colour theme: Plan Store = white/cream + ink + subtle border,
-     Block Coaching = teal, Coached by Tom = gold. Applied site-wide to every tier
+     Bespoke Training Plan = teal, Coached by Tom = gold. Applied site-wide to every tier
      card, ladder rung and tier CTA/button set. */
   --gold: #B8841A;
   --gold-dark: #9C6F15;
@@ -147,6 +147,13 @@ a { color: var(--teal-dark); }
   .site-nav a { display: block; padding: 8px 0; width: 100%; }
 }
 @media (min-width: 821px) { .nav-toggle { display: none; } }
+/* Tom 2026-12-08: "Bespoke Training Plan" is longer than the old tier name, so on a
+   full-width desktop the nav keeps every label on one line with a slightly tighter
+   gap. Narrower desktops keep the earlier wrapping behaviour. */
+@media (min-width: 1160px) {
+  .site-nav ul { gap: 18px; }
+  .site-nav a { white-space: nowrap; }
+}
 
 /* ---- Buttons ---- */
 .btn {
@@ -161,7 +168,7 @@ a { color: var(--teal-dark); }
 .btn.on-dark.ghost { color: var(--white); border-color: var(--white); }
 .btn.on-dark.ghost:hover { background: var(--white); color: var(--black); }
 
-/* WS-SITE18 tier-themed buttons (Plan Store white/bordered, Block Coaching teal, Coached by Tom gold) */
+/* WS-SITE18 tier-themed buttons (Plan Store white/bordered, Bespoke Training Plan teal, Coached by Tom gold) */
 .btn--plan { background: var(--teal); color: var(--white); }
 .btn--plan:hover { background: var(--teal-dark); color: var(--white); }
 .btn--tom { background: var(--gold); color: var(--white); }
@@ -180,7 +187,7 @@ a { color: var(--teal-dark); }
 .hero .lede { font-size: var(--step-lede); max-width: 60ch; color: #E7E7E7; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
-/* WS-SITE29: Google rating line beside a Block Coaching CTA, and the offer panel
+/* WS-SITE29: Google rating line beside a Bespoke Training Plan CTA, and the offer panel
    under the sport landing heroes. */
 .rating a { color: inherit; text-decoration: none; }
 .rating a:hover strong, .rating a:focus-visible strong { text-decoration: underline; }
@@ -677,7 +684,7 @@ section { padding: 64px 0; }
 .side-fig-grid .photo-fig--port { max-width: 420px; }
 @media (max-width: 899px) { .side-fig-grid .photo-fig--port { margin: 0 auto; } }
 /* WS-SITE18: balanced two-column feel so the support photo fills the right side
-   instead of looking like it has fallen off the edge (Block Coaching "what you get"). */
+   instead of looking like it has fallen off the edge (Bespoke Training Plan "how it works"). */
 @media (min-width: 900px) {
   .side-fig-grid--balanced { grid-template-columns: 1.1fr 0.9fr; }
   .side-fig-grid--balanced .photo-fig--port { max-width: 100%; margin-left: auto; }
@@ -725,7 +732,7 @@ section { padding: 64px 0; }
 .support-ladder .rung { flex: 1 1 200px; border: 1px solid var(--rule); border-radius: 10px;
   background: var(--white); padding: 14px 16px; display: flex; flex-direction: column; gap: 3px;
   border-left: 4px solid var(--grey-light); }
-.support-ladder .rung:nth-child(3) { border-left-color: var(--teal); }   /* Block Coaching */
+.support-ladder .rung:nth-child(3) { border-left-color: var(--teal); }   /* Bespoke Training Plan */
 /* WS-SITE18: Coached by Tom rung is gold (replacing the old black fill) */
 .support-ladder .rung--full { border-left-color: var(--gold-dark);
   background: var(--gold); }

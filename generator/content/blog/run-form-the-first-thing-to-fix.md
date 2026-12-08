@@ -104,7 +104,7 @@ None of this needs a gym. Ten minutes, three times a week, for a few months, is 
 
 Fix the form before you buy the fix. Quicken your step. Get to 180 at easy pace in steps of 5 to 10 per cent, with a metronome or a watch alert, and let it rise when you run hard. You will bounce less, brake less, and put less through your knees and hips on every stride, and when the fatigue arrives late in the race you will have somewhere to fade from. Strengthen the tibialis posterior, the calf and the foot so the leg can carry the load, and let the foot do its job before you pay a shoe to do it instead.
 
-If you want this built into your training properly, with the cadence targets, the strength work and the running planned together, start with [Block Coaching](/coached/), where I build your plan block by block, or come and find me on [Coached by Tom](/coaching/) if you want me in your corner for all of it. Either way, go and count your steps.
+If you want this built into your training properly, with the cadence targets, the strength work and the running planned together, start with a [Bespoke Training Plan](/bespoke-training-plan/), where I build your whole plan around your event and your week, or come and find me on [Coached by Tom](/coaching/) if you want me in your corner for all of it. Either way, go and count your steps.
 
 ## References
 
